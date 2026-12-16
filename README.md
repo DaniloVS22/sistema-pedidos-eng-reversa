@@ -77,3 +77,29 @@ Utilizar para garantir uma única instância (ex: controle do pedido ou persist�
 
 ```bash
 git clone LINK_DO_REPOSITORIO
+```
+
+---
+
+## Refatoração
+
+**Aluno:** Danilo Vieira da Silva ([DaniloVS22](https://github.com/DaniloVS22))
+
+O sistema continua abrindo direto pelo `index.html`. Foram aplicados os padrões **Factory**
+(`js/produtoFactory.js`) e **Singleton** (`js/gerenciadorPedido.js`).
+
+```
+index.html
+style.css
+js/       código do sistema (um arquivo por responsabilidade)
+tests/    testes automatizados (node --test)
+docs/     análise, diagramas e guia
+```
+
+| Documento | Conteúdo |
+|---|---|
+| [Análise original](docs/01-analise-original.md) | Engenharia reversa e problemas encontrados |
+| [Diagramas UML](docs/02-diagramas-uml.md) | Modelo extraído e modelo proposto |
+| [Arquitetura e padrões](docs/03-arquitetura-e-padroes.md) | Factory, Singleton e código antes/depois |
+| [Testes](docs/04-testes.md) | Como executar e resultados |
+| [Guia de apresentação](docs/05-guia-apresentacao.md) | Roteiro de demonstração |
