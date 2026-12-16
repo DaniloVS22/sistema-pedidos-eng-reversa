@@ -24,9 +24,10 @@ class GerenciadorPedido {
 
     if (quantidade == "" || quantidade <= 0) {
       this.view.alertar("Quantidade inválida");
+      return;
     }
 
-    this.pedido.adicionarItem(new ItemPedido(ProdutoFactory.criar(produto), quantidade));
+    this.pedido.adicionarItem(new ItemPedido(ProdutoFactory.criar(produto), Number(quantidade)));
     this.atualizar();
   }
 

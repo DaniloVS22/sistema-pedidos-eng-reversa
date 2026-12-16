@@ -1,5 +1,6 @@
 // Testes de regressão: descrevem o que o sistema faz visto de fora.
-// Foram escritos sobre o código ORIGINAL e rodam sem mudança após a refatoração.
+// Foram escritos sobre o código ORIGINAL e passaram sem mudança após a refatoração.
+// Só o último teste foi alterado depois, junto com a correção da quantidade inválida.
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const { criarAmbiente } = require('./ambiente');
@@ -84,11 +85,14 @@ test('quantidade decimal é aceita', () => {
   assert.equal(app.total(), '7.5');
 });
 
-test('quantidade inválida alerta, mas o item entra (defeito original)', () => {
-  for (const [qtd, subtotal] of [['', 0], ['0', 0], ['-3', -15]]) {
+test('quantidade inválida alerta e o item NÃO entra (correção)', () => {
+  for (const qtd of ['', '0', '-3']) {
     const app = criarAmbiente();
-    app.adicionar('pastel', qtd);
+    app.adicionar('pastel', '2');
+    app.adicionar('suco', qtd);
     assert.deepEqual(app.alertas, ['Quantidade inválida']);
-    assert.deepEqual(app.lista(), [`pastel | Qtd: ${qtd} | R$ ${subtotal}`]);
+    assert.deepEqual(app.lista(), ['pastel | Qtd: 2 | R$ 10']);
+    assert.equal(app.total(), '10');
+    assert.equal(app.salvo('total'), '10');
   }
 });
