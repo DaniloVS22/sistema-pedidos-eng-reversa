@@ -1,5 +1,5 @@
-let itens = [];
-let total = 0;
+const pedido = new Pedido();
+const armazenamento = new ArmazenamentoPedido(localStorage);
 
 function adicionar() {
   let produto = document.getElementById("produto").value;
@@ -9,13 +9,7 @@ function adicionar() {
     alert("Quantidade inválida");
   }
 
-  let subtotal = ProdutoFactory.criar(produto).preco * qtd;
-
-  itens.push({
-    produto: produto,
-    qtd: qtd,
-    subtotal: subtotal
-  });
+  pedido.adicionarItem(new ItemPedido(ProdutoFactory.criar(produto), qtd));
 
   atualizarLista();
 }
@@ -24,69 +18,34 @@ function atualizarLista() {
   let lista = document.getElementById("lista");
   lista.innerHTML = "";
 
-  total = 0;
-
-  for (let i = 0; i < itens.length; i++) {
-    let item = itens[i];
-
+  for (const item of pedido.itens) {
     let li = document.createElement("li");
-    li.innerHTML = item.produto + " | Qtd: " + item.qtd + " | R$ " + item.subtotal;
-
+    li.textContent = item.produto.nome + " | Qtd: " + item.quantidade + " | R$ " + item.subtotal;
     lista.appendChild(li);
-
-    total = total + item.subtotal;
   }
 
+  const total = pedido.calcularTotal();
   document.getElementById("total").innerText = total;
-
-  salvarTotal();
-}
-
-function salvarTotal() {
-  // duplicação de responsabilidade
-  localStorage.setItem("total", total);
+  armazenamento.salvarTotal(total);
 }
 
 function finalizar() {
-  let desconto = 0;
-
-  if (total > 100) {
-    desconto = total * 0.2;
-  } else if (total > 50) {
-    desconto = total * 0.1;
-  }
-
-  let taxa = total * 0.05;
-
-  let totalFinal = total - desconto + taxa;
+  const totalFinal = CalculadoraPedido.calcularTotalFinal(pedido.calcularTotal());
 
   alert("Total final: " + totalFinal);
-
-  localStorage.setItem("ultimoPedido", totalFinal);
+  armazenamento.salvarUltimoPedido(totalFinal);
 
   limparTudo();
 }
 
 function limparTudo() {
-  itens = [];
-  total = 0;
+  pedido.limpar();
 
   document.getElementById("lista").innerHTML = "";
   document.getElementById("total").innerText = 0;
 }
 
 function removerUltimo() {
-  itens.pop();
+  pedido.removerUltimoItem();
   atualizarLista();
-}
-
-// função duplicada de cálculo (problema proposital)
-function calcularTotal() {
-  let soma = 0;
-
-  for (let i = 0; i < itens.length; i++) {
-    soma += itens[i].subtotal;
-  }
-
-  return soma;
 }
