@@ -1,0 +1,83 @@
+---
+title: Modelo de domínio - Pizzaria Tropykaly (reconstruído por observação)
+---
+classDiagram
+    direction TB
+
+    class Loja {
+        <<observado>>
+        +String nome
+        +String endereco
+        +String telefone
+        +Boolean aberta
+    }
+    class Categoria {
+        <<observado>>
+        +String nome
+        +String descricao
+        +String imagem
+        +Int quantidadeItens
+        +listarItens()
+    }
+    class ItemCardapio {
+        <<inferido>>
+        +String nome
+        +String descricao
+        +Decimal preco
+        +String imagem
+    }
+    class Produto {
+        <<observado>>
+        +buscarPorNome(texto)
+    }
+    class Combo {
+        <<observado>>
+    }
+    class OpcaoGrade {
+        <<inferido>>
+        +String nome
+        +Decimal preco
+    }
+    class Adicional {
+        <<inferido>>
+        +String nome
+        +Decimal preco
+    }
+    class Carrinho {
+        <<inferido>>
+        +Decimal subtotal
+        +listarItens()
+        +excluirItem(id)
+    }
+    class ItemCarrinho {
+        <<inferido>>
+        +Int id
+        +Int quantidade
+        +String observacao
+        +mudarQuantidade(acao)
+        +editarObservacao(texto)
+    }
+    class Pedido {
+        <<hipótese>>
+        +Decimal total
+        +finalizar()
+    }
+    class Cliente {
+        <<hipótese>>
+        +String nome
+        +String telefone
+    }
+
+    Loja "1" o-- "1..*" Categoria : oferece
+    Loja "1" o-- "0..*" Combo : promove
+    Categoria "1" o-- "1..*" Produto : agrupa
+    ItemCardapio <|-- Produto
+    ItemCardapio <|-- Combo
+    Produto "1" --> "0..*" OpcaoGrade : pode exigir
+    ItemCardapio "0..*" --> "0..*" Adicional : permite
+    Carrinho "1" *-- "0..*" ItemCarrinho : contém
+    ItemCarrinho "0..*" --> "1" ItemCardapio : refere-se a
+    ItemCarrinho "0..*" --> "0..*" OpcaoGrade : escolhe
+    ItemCarrinho "0..*" --> "0..*" Adicional : inclui
+    Carrinho "1" --> "0..1" Pedido : origina
+    Cliente "1" --> "0..*" Pedido : faz
