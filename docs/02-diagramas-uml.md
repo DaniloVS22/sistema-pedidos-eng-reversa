@@ -44,7 +44,7 @@ classDiagram
     }
     class ProdutoFactory {
         <<factory>>
-        -Object PRECOS$
+        +Object PRECOS$
         +criar(nome) Produto$
     }
     class ItemPedido {
@@ -65,7 +65,7 @@ classDiagram
         +calcularTotalFinal(total) Number$
     }
     class ArmazenamentoPedido {
-        -Storage storage
+        +Storage storage
         +salvarTotal(total)
         +salvarUltimoPedido(valor)
     }
@@ -78,14 +78,15 @@ classDiagram
     class GerenciadorPedido {
         <<singleton>>
         -GerenciadorPedido instancia$
-        -Pedido pedido
-        -PedidoView view
-        -ArmazenamentoPedido armazenamento
+        +Pedido pedido
+        +PedidoView view
+        +ArmazenamentoPedido armazenamento
         +getInstance() GerenciadorPedido$
         +adicionar()
         +removerUltimo()
         +finalizar()
         +limparTudo()
+        +atualizar()
     }
 
     ProdutoFactory ..> Produto : cria
